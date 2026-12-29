@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h1>{{ role }} Dashboard</h1>
+{% if role == "ADMIN" or role == "HR" %}
+<div class="cards"><div class="card"><b>{{ headcount }}</b><span>Employees</span></div><div class="card"><b>{{ departments }}</b><span>Departments</span></div><div class="card"><b>{{ pending_leaves }}</b><span>Pending leave requests</span></div><div class="card"><b>{{ attendance_today }}</b><span>Attendance entries today</span></div></div>
+<section class="panel"><h2>Department distribution</h2>{% for d in department_data %}<p>{{ d.name }} <strong>{{ d.total }}</strong></p>{% empty %}<p>No departments yet.</p>{% endfor %}</section>
+<p><a class="button" href="/employees/add/">Add employee</a> <a class="button" href="/attendance/add/">Record attendance</a> <a class="button" href="/payroll/add/">Add payroll</a></p>
+{% else %}
+<section class="panel"><h2>Welcome{% if employee %}, {{ employee.first_name }}{% endif %}</h2><p>Use the menu to check attendance, apply for leave, and view your payslips.</p></section>
+<div class="columns"><section class="panel"><h2>Recent attendance</h2>{% for a in my_attendance %}<p>{{ a.date }} — {{ a.get_status_display }}</p>{% empty %}<p>No records.</p>{% endfor %}</section><section class="panel"><h2>Leave requests</h2>{% for l in my_leaves %}<p>{{ l.start_date }} — {{ l.get_status_display }}</p>{% empty %}<p>No requests.</p>{% endfor %}</section></div>
+{% endif %}{% endblock %}

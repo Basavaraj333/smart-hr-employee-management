@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="panel"><h1>{{ heading }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button> <a href="javascript:history.back()">Cancel</a></form></section>{% endblock %}

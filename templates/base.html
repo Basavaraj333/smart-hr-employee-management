@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart HR</title><link rel="stylesheet" href="/static/css/style.css"></head><body>
+<header><a class="brand" href="/dashboard/">Smart HR</a>{% if user.is_authenticated %}<nav>
+<a href="/dashboard/">Dashboard</a><a href="/employees/">Employees</a><a href="/departments/">Departments</a>
+<a href="/attendance/">Attendance</a><a href="/leave/">Leave</a><a href="/payroll/">Payroll</a><a href="/reports/workforce.csv">Export</a>
+<a href="/admin/">Admin</a></nav><form method="post" action="/accounts/logout/">{% csrf_token %}<button class="logout">Logout</button></form>{% endif %}</header>
+<main>{% if messages %}{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}{% endif %}{% block content %}{% endblock %}</main>
+<footer>Smart HR & Employee Management System · Demo application</footer></body></html>
